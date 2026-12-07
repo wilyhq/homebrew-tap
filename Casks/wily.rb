@@ -1,6 +1,6 @@
 cask "wily" do
-  version "0.1.6,6a08656"
-  sha256 "d9222fa4e40ec0bde1fae07a2528d540c83f061e6975660c95364b431aaa77f0"
+  version "0.1.15,f413bfc"
+  sha256 "5246db1abfa5b1d471b63673d0ae2615cadf4bea26718531acb99812c3d076dd"
 
   # GitHub Releases, not dl.wily.bot: Cloudflare stalls at ~24 KB in Russia without a VPN (measured 22.11.2026).
   url "https://github.com/wilyhq/wily/releases/download/v#{version.csv.first}/wily-#{version.csv.first}-#{version.csv.second}-macos-arm64.zip",
@@ -17,11 +17,11 @@ cask "wily" do
   app "wily.app"
   binary "#{appdir}/wily.app/Contents/MacOS/wily"
 
-  # Until builds are notarized by Apple, macOS refuses to open a downloaded copy: the
-  # quarantine flag is taken off this app only.
-  postflight_steps do
-    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "wily.app"], chdir: "{{appdir}}"
-  end
+  caveats <<~EOS
+    This temporary build is ad-hoc signed, not notarized. On first launch,
+    macOS may require approval in System Settings > Privacy & Security.
+    Verify the published SHA-256; do not disable Gatekeeper globally.
+  EOS
 
   zap trash: "~/Library/Application Support/bot.wily.wily"
 end
