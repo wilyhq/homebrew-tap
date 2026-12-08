@@ -1,6 +1,6 @@
 cask "wily" do
-  version "0.1.15,f413bfc"
-  sha256 "5246db1abfa5b1d471b63673d0ae2615cadf4bea26718531acb99812c3d076dd"
+  version "0.1.17,d0b35d1"
+  sha256 "10bd88c690913443e558332c982bae08f25289e007c9437af2250480c3ff8371"
 
   # GitHub Releases, not dl.wily.bot: Cloudflare stalls at ~24 KB in Russia without a VPN (measured 22.11.2026).
   url "https://github.com/wilyhq/wily/releases/download/v#{version.csv.first}/wily-#{version.csv.first}-#{version.csv.second}-macos-arm64.zip",
